@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Piyush Kumar — Senior Full-Stack Developer</title>
+<meta name="description" content="Piyush Kumar — Senior Full-Stack Developer. 8+ years building enterprise web applications across Vue.js, Python FastAPI, and the Microsoft Azure stack.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%230A1628%22/><text x=%2250%22 y=%2265%22 font-size=%2244%22 font-family=%22monospace%22 fill=%22%234FD1C5%22 text-anchor=%22middle%22>PK</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0A1628;
+    --bg-elevated: #0F2038;
+    --bg-panel: #101F38;
+    --grid-line: rgba(79, 209, 197, 0.06);
+    --border: #1D3350;
+    --border-soft: #16283f;
+    --text-primary: #EAF0F7;
+    --text-secondary: #9AB0CE;
+    --text-muted: #55698C;
+    --accent-cyan: #4FD1C5;
+    --accent-cyan-dim: rgba(79, 209, 197, 0.14);
+    --accent-amber: #F2B84B;
+    --diff-add: #6EE7A8;
+    --diff-add-dim: rgba(110, 231, 168, 0.14);
+    --radius: 10px;
+    --font-display: 'Space Grotesk', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    --max-w: 1080px;
+  }
+
+  *{ box-sizing: border-box; margin:0; padding:0; }
+  html{ scroll-behavior: smooth; }
+  body{
+    background: var(--bg);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  body::before{
+    content:'';
+    position: fixed;
+    inset:0;
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 42px 42px;
+    pointer-events: none;
+    z-index: 0;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 30%, transparent 90%);
+  }
+  a{ color: inherit; text-decoration: none; }
+  ul{ list-style: none; }
+  section{ position: relative; z-index: 1; }
+  img,svg{ display:block; max-width:100%; }
+  ::selection{ background: var(--accent-cyan); color: var(--bg); }
+
+  :focus-visible{
+    outline: 2px solid var(--accent-cyan);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  .wrap{ max-width: var(--max-w); margin: 0 auto; padding: 0 24px; }
+  .eyebrow{
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent-cyan);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .eyebrow::before{
+    content:'';
+    width: 18px; height: 1px;
+    background: var(--accent-cyan);
+    display:inline-block;
+  }
+  h1,h2,h3{ font-family: var(--font-display); font-weight: 600; letter-spacing: -0.01em; }
+  .section-title{
+    font-size: clamp(28px, 4vw, 38px);
+    margin-bottom: 10px;
+  }
+  .section-sub{
+    color: var(--text-secondary);
+    max-width: 560px;
+    margin-bottom: 48px;
+    font-size: 15.5px;
+  }
+  .section-pad{ padding: 100px 0; }
+  .tag{
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    padding: 5px 11px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    color: var(--text-secondary);
+    background: var(--bg-panel);
+    white-space: nowrap;
+    transition: border-color .2s ease, color .2s ease, transform .2s ease;
+  }
+  .tag:hover{ border-color: var(--accent-cyan); color: var(--accent-cyan); transform: translateY(-1px); }
+
+  /* reveal-on-scroll */
+  .reveal{ opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.is-visible{ opacity: 1; transform: translateY(0); }
+
+  /* ---------- NAV ---------- */
+  header{
+    position: fixed; top:0; left:0; right:0; z-index: 50;
+    backdrop-filter: blur(10px);
+    background: rgba(10, 22, 40, 0.72);
+    border-bottom: 1px solid var(--border-soft);
+  }
+  nav{
+    max-width: var(--max-w); margin: 0 auto; padding: 16px 24px;
+    display:flex; align-items:center; justify-content: space-between;
+  }
+  .logo{
+    font-family: var(--font-mono); font-weight: 600; font-size: 17px;
+    color: var(--text-primary);
+    letter-spacing: -0.02em;
+  }
+  .logo span{ color: var(--accent-cyan); }
+  .nav-links{ display:flex; gap: 30px; align-items:center; }
+  .nav-links a{
+    font-family: var(--font-mono);
+    font-size: 13.5px;
+    color: var(--text-secondary);
+    position: relative;
+    padding: 4px 0;
+  }
+  .nav-links a::after{
+    content:''; position:absolute; left:0; bottom:-2px; width:0; height:1px;
+    background: var(--accent-cyan); transition: width .25s ease;
+  }
+  .nav-links a:hover{ color: var(--text-primary); }
+  .nav-links a:hover::after{ width: 100%; }
+  .btn{
+    font-family: var(--font-mono);
+    font-size: 13px;
+    padding: 9px 16px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    color: var(--text-primary);
+    display: inline-flex; align-items:center; gap: 8px;
+    transition: border-color .2s ease, background .2s ease, transform .2s ease;
+  }
+  .btn:hover{ transform: translateY(-1px); border-color: var(--accent-cyan); }
+  .btn-primary{
+    background: var(--accent-cyan);
+    color: #052422;
+    border-color: var(--accent-cyan);
+    font-weight: 600;
+  }
+  .btn-primary:hover{ background: #6be0d5; }
+  .nav-cta{ display:flex; gap: 10px; align-items:center; }
+  .menu-toggle{ display:none; background:none; border:1px solid var(--border); border-radius: 6px; padding: 7px 10px; color: var(--text-primary); font-family: var(--font-mono); }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    min-height: 100vh;
+    display:flex; align-items:center;
+    padding-top: 90px;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns: 1.25fr 0.9fr;
+    gap: 56px;
+    align-items:center;
+  }
+  .hero h1{
+    font-size: clamp(42px, 6vw, 72px);
+    line-height: 1.02;
+    margin-bottom: 14px;
+  }
+  .hero-role{
+    font-family: var(--font-mono);
+    color: var(--text-secondary);
+    font-size: clamp(15px, 1.6vw, 18px);
+    margin-bottom: 30px;
+  }
+  .hero-role .cursor{
+    display:inline-block; width: 9px; height: 1.1em; background: var(--accent-cyan);
+    vertical-align: text-bottom; margin-left: 2px;
+    animation: blink 1s step-end infinite;
+  }
+  @keyframes blink{ 50%{ opacity: 0; } }
+
+  .terminal{
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    font-family: var(--font-mono);
+    font-size: 13.5px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+  }
+  .terminal-bar{
+    display:flex; align-items:center; gap: 7px;
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--border);
+    background: rgba(255,255,255,0.02);
+  }
+  .terminal-bar span{ width: 10px; height:10px; border-radius:50%; background: var(--border); }
+  .terminal-bar .fname{ margin-left: 8px; color: var(--text-muted); font-size: 12px; }
+  .terminal-body{ padding: 18px 20px; color: var(--text-secondary); }
+  .terminal-body .prompt{ color: var(--accent-cyan); }
+  .terminal-body .out{ color: var(--text-secondary); }
+  .terminal-body .hl{ color: var(--accent-amber); }
+  .terminal-body p{ margin-bottom: 4px; }
+
+  .stat-row{
+    display:flex; flex-wrap: wrap; gap: 12px;
+    margin: 30px 0 34px;
+  }
+  .stat-chip{
+    font-family: var(--font-mono);
+    border: 1px solid var(--border);
+    background: var(--bg-panel);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 12.5px;
+    color: var(--text-secondary);
+  }
+  .stat-chip b{ color: var(--text-primary); font-size: 15px; display:block; font-family: var(--font-display); }
+
+  .hero-cta{ display:flex; gap: 14px; flex-wrap: wrap; }
+
+  .avatar-wrap{ display:flex; justify-content:center; }
+  .avatar{
+    width: 100%;
+    max-width: 320px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    position: relative;
+    display:flex; align-items:center; justify-content:center;
+    background:
+      radial-gradient(circle at 30% 20%, rgba(79,209,197,0.10), transparent 55%),
+      var(--bg-elevated);
+  }
+  .avatar::before{
+    content:'';
+    position:absolute; inset: -1px;
+    border-radius: 50%;
+    border: 1px dashed var(--border);
+    animation: spin 40s linear infinite;
+  }
+  @keyframes spin{ to{ transform: rotate(360deg); } }
+  .avatar-initials{
+    font-family: var(--font-display);
+    font-size: 64px; font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.02em;
+  }
+  .avatar-tag{
+    position:absolute; bottom: 10%; left: 50%; transform: translateX(-50%);
+    background: var(--bg); border:1px solid var(--border); border-radius: 20px;
+    padding: 6px 14px; font-family: var(--font-mono); font-size: 11.5px; color: var(--accent-cyan);
+    white-space: nowrap;
+  }
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{
+    display:grid; grid-template-columns: 0.85fr 1.15fr; gap: 44px; align-items: start;
+  }
+  .now-card{
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 26px;
+  }
+  .now-card .now-label{
+    font-family: var(--font-mono); font-size: 11.5px; color: var(--accent-cyan);
+    letter-spacing: 0.12em; margin-bottom: 14px; display:flex; align-items:center; gap:8px;
+  }
+  .pulse-dot{ width:7px; height:7px; border-radius:50%; background: var(--accent-cyan); animation: pulse 2s ease-in-out infinite; }
+  @keyframes pulse{ 0%,100%{ opacity:1; box-shadow: 0 0 0 0 var(--accent-cyan-dim);} 50%{ opacity:.5; } }
+  .now-role{ font-family: var(--font-display); font-size: 20px; margin-bottom: 4px; }
+  .now-company{ color: var(--text-secondary); font-size: 14.5px; margin-bottom: 2px; }
+  .now-meta{ color: var(--text-muted); font-size: 13px; font-family: var(--font-mono); margin-bottom: 18px; }
+  .now-project{
+    border-top: 1px solid var(--border); padding-top: 16px; margin-top: 4px;
+  }
+  .now-project-label{ font-size: 12.5px; color: var(--text-muted); margin-bottom: 6px; font-family: var(--font-mono);}
+  .now-project-name{ font-weight: 600; margin-bottom: 12px; }
+  .now-tags{ display:flex; flex-wrap:wrap; gap: 7px; }
+
+  .about-copy p{ color: var(--text-secondary); margin-bottom: 16px; font-size: 15.5px; }
+  .about-copy strong{ color: var(--text-primary); font-weight: 600; }
+
+  /* ---------- STACK ---------- */
+  .stack-grid{
+    display:grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+  }
+  .stack-panel{
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+    transition: border-color .2s ease, transform .2s ease;
+  }
+  .stack-panel:hover{ border-color: var(--border-soft); transform: translateY(-3px); }
+  .stack-panel .cat{
+    font-family: var(--font-mono); font-size: 12px; color: var(--accent-amber);
+    margin-bottom: 14px;
+  }
+  .stack-panel .chips{ display:flex; flex-wrap: wrap; gap: 7px; }
+
+  .cert-strip{
+    margin-top: 20px;
+    display:flex; align-items:center; gap: 12px;
+    border: 1px solid var(--border);
+    background: var(--bg-elevated);
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    font-size: 14px;
+    color: var(--text-secondary);
+  }
+  .cert-strip b{ color: var(--text-primary); }
+  .cert-badge{
+    font-family: var(--font-mono); font-size: 11px; color: var(--accent-cyan);
+    border:1px solid var(--accent-cyan); border-radius: 20px; padding: 2px 10px;
+  }
+
+  /* ---------- EXPERIENCE (git graph) ---------- */
+  .graph-header{
+    font-family: var(--font-mono); font-size: 13px; color: var(--text-muted);
+    margin-bottom: 40px; padding-bottom: 16px; border-bottom: 1px solid var(--border-soft);
+  }
+  .graph-header .prompt{ color: var(--accent-cyan); }
+
+  .timeline{ position: relative; padding-left: 34px; }
+  .timeline-line{
+    position:absolute; left: 9px; top: 6px; bottom: 6px; width: 2px;
+    background: linear-gradient(var(--accent-cyan), var(--border) 85%);
+    transform-origin: top; transform: scaleY(0); transition: transform 1.1s ease;
+  }
+  .timeline-line.is-visible{ transform: scaleY(1); }
+
+  .commit{ position: relative; margin-bottom: 46px; }
+  .commit:last-child{ margin-bottom: 0; }
+  .commit-node{
+    position:absolute; left: -34px; top: 6px;
+    width: 20px; height: 20px; border-radius:50%;
+    background: var(--bg); border: 2px solid var(--accent-cyan);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .commit-node::after{ content:''; width:6px; height:6px; border-radius:50%; background: var(--accent-cyan); }
+  .commit.is-root .commit-node{ border-color: var(--text-muted); }
+  .commit.is-root .commit-node::after{ background: var(--text-muted); }
+
+  .commit-head{
+    display:flex; flex-wrap: wrap; align-items: baseline; gap: 10px; margin-bottom: 6px;
+  }
+  .commit-tag{
+    font-family: var(--font-mono); font-size: 11px; padding: 2px 9px; border-radius: 20px;
+    background: var(--accent-cyan-dim); color: var(--accent-cyan); border: 1px solid rgba(79,209,197,0.35);
+  }
+  .commit-title{ font-family: var(--font-display); font-size: 21px; }
+  .commit-company{ color: var(--text-secondary); font-size: 14.5px; margin-bottom: 2px; }
+  .commit-meta{ color: var(--text-muted); font-family: var(--font-mono); font-size: 12.5px; margin-bottom: 16px; }
+
+  .project-block{
+    background: var(--bg-panel); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 20px 22px; margin-bottom: 14px;
+  }
+  .project-block:last-child{ margin-bottom: 0; }
+  .project-name{ display:flex; align-items:center; gap:8px; font-weight: 600; margin-bottom: 10px; font-size: 15px;}
+  .project-name .star{ color: var(--accent-amber); font-size: 13px; font-family: var(--font-mono); }
+  .project-tags{ display:flex; flex-wrap:wrap; gap:6px; margin-bottom: 14px; }
+  .project-bullets li{
+    position: relative; padding-left: 18px; margin-bottom: 9px;
+    color: var(--text-secondary); font-size: 14.5px;
+  }
+  .project-bullets li::before{
+    content:'›'; position:absolute; left:0; color: var(--accent-cyan); font-family: var(--font-mono);
+  }
+  .diff-line{
+    font-family: var(--font-mono); font-size: 12.5px; margin-top: 14px;
+    padding-top: 12px; border-top: 1px dashed var(--border);
+    color: var(--diff-add);
+  }
+  .diff-line span.muted{ color: var(--text-muted); }
+
+  /* ---------- IMPACT (diff stat) ---------- */
+  .diffstat-box{
+    background: var(--bg-panel); border: 1px solid var(--border); border-radius: var(--radius);
+    overflow:hidden;
+  }
+  .diffstat-header{
+    font-family: var(--font-mono); font-size: 13px; color: var(--text-muted);
+    padding: 16px 22px; border-bottom: 1px solid var(--border-soft);
+  }
+  .diffstat-header .prompt{ color: var(--accent-cyan); }
+  .diffstat-row{
+    display:grid; grid-template-columns: 220px 1fr 170px; gap: 18px; align-items:center;
+    padding: 16px 22px; border-bottom: 1px solid var(--border-soft);
+    font-family: var(--font-mono); font-size: 13px;
+  }
+  .diffstat-row:last-child{ border-bottom:none; }
+  .diffstat-file{ color: var(--text-secondary); }
+  .diffstat-bar-track{ height: 8px; border-radius: 4px; background: var(--bg-elevated); overflow:hidden; }
+  .diffstat-bar{ height:100%; background: var(--diff-add); width:0; border-radius:4px; transition: width 1.2s ease; }
+  .diffstat-val{ text-align:right; color: var(--diff-add); font-weight: 600; }
+  .diffstat-footer{
+    padding: 14px 22px; font-family: var(--font-mono); font-size: 12.5px; color: var(--text-muted);
+  }
+  .diffstat-footer .plus{ color: var(--diff-add); }
+
+  /* ---------- EDUCATION ---------- */
+  .edu-grid{ display:grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .edu-card{
+    background: var(--bg-panel); border:1px solid var(--border); border-radius: var(--radius);
+    padding: 24px;
+  }
+  .edu-card .cat{ font-family: var(--font-mono); font-size: 12px; color: var(--accent-amber); margin-bottom: 12px; }
+  .edu-card h3{ font-size: 18px; margin-bottom: 6px; }
+  .edu-card p{ color: var(--text-secondary); font-size: 14px; margin-bottom: 4px; }
+  .edu-card ul{ margin-top: 12px; }
+  .edu-card ul li{
+    position:relative; padding-left: 16px; color: var(--text-secondary); font-size: 13.5px; margin-bottom: 8px;
+  }
+  .edu-card ul li::before{ content:'+'; position:absolute; left:0; color: var(--diff-add); font-family: var(--font-mono); }
+
+  /* ---------- CONTACT ---------- */
+  .contact-section{
+    text-align:center;
+    padding: 110px 0 70px;
+  }
+  .contact-section .section-title{ margin: 0 auto 14px; }
+  .contact-section .section-sub{ margin: 0 auto 40px; }
+  .contact-grid{
+    display:flex; flex-wrap: wrap; justify-content:center; gap: 12px; margin-bottom: 46px;
+  }
+  .contact-chip{
+    display:flex; align-items:center; gap: 9px;
+    border: 1px solid var(--border); background: var(--bg-panel);
+    border-radius: 9px; padding: 13px 18px;
+    font-family: var(--font-mono); font-size: 13.5px;
+    color: var(--text-secondary);
+    transition: border-color .2s ease, color .2s ease, transform .2s ease;
+  }
+  .contact-chip:hover{ border-color: var(--accent-cyan); color: var(--text-primary); transform: translateY(-2px); }
+  .contact-chip .ico{ color: var(--accent-cyan); }
+
+  footer{
+    border-top: 1px solid var(--border-soft);
+    padding: 26px 0;
+    text-align:center;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 860px){
+    .hero-grid{ grid-template-columns: 1fr; }
+    .avatar-wrap{ order:-1; }
+    .avatar{ max-width: 200px; }
+    .about-grid{ grid-template-columns: 1fr; }
+    .stack-grid{ grid-template-columns: repeat(2, 1fr); }
+    .edu-grid{ grid-template-columns: 1fr; }
+    .diffstat-row{ grid-template-columns: 1fr; gap: 8px; }
+    .diffstat-val{ text-align:left; }
+    .nav-links{
+      position:absolute; top: 100%; left:0; right:0;
+      background: rgba(10,22,40,0.98); border-bottom: 1px solid var(--border-soft);
+      flex-direction: column; align-items:flex-start; padding: 18px 24px; gap: 18px;
+      display:none;
+    }
+    .nav-links.open{ display:flex; }
+    .menu-toggle{ display:inline-flex; }
+  }
+  @media (max-width: 560px){
+    .stack-grid{ grid-template-columns: 1fr; }
+    .section-pad{ padding: 72px 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation: none !important; transition: none !important; }
+    .reveal{ opacity:1; transform:none; }
+    .timeline-line{ transform: scaleY(1); }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <a href="#" class="logo">&lt;<span>PK</span>/&gt;</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">menu</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#stack">Stack</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#impact">Impact</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="assets/Piyush_Kumar_Resume.pdf" class="btn btn-primary" target="_blank" rel="noopener">Résumé ↓</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Senior Full-Stack Developer &middot; Pune, India</p>
+        <h1>Piyush<br>Kumar</h1>
+        <p class="hero-role">Vue.js &middot; Python FastAPI &middot; ASP.NET Core &middot; Azure<span class="cursor" aria-hidden="true"></span></p>
+
+        <div class="terminal" role="group" aria-label="Introduction">
+          <div class="terminal-bar"><span></span><span></span><span></span><span class="fname">whoami.sh</span></div>
+          <div class="terminal-body">
+            <p><span class="prompt">piyush@dev</span>:~$ whoami</p>
+            <p class="out">&gt; 8+ years building enterprise web apps across the</p>
+            <p class="out">&gt; Microsoft and Python/Vue stacks.</p>
+            <p class="out">&gt; Currently leading Vue.js delivery and a <span class="hl">PERL → FastAPI</span></p>
+            <p class="out">&gt; migration at TCS &mdash; <span class="hl">~60% faster APIs</span>.</p>
+            <p><span class="prompt">piyush@dev</span>:~$ <span class="cursor" aria-hidden="true"></span></p>
+          </div>
+        </div>
+
+        <div class="stat-row">
+          <div class="stat-chip"><b>8+</b>years in production</div>
+          <div class="stat-chip"><b>+60%</b>API throughput gained</div>
+          <div class="stat-chip"><b>3</b>engineers mentored</div>
+          <div class="stat-chip"><b>0</b>critical incidents / 12mo</div>
+        </div>
+
+        <div class="hero-cta">
+          <a href="#experience" class="btn btn-primary">See the experience log ↓</a>
+          <a href="assets/Piyush_Kumar_Resume.pdf" class="btn" target="_blank" rel="noopener">Download résumé</a>
+        </div>
+      </div>
+
+      <div class="avatar-wrap">
+        <div class="avatar">
+          <span class="avatar-initials">PK</span>
+          <span class="avatar-tag">est. 2017 · Noida → Pune</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="section-pad">
+    <div class="wrap">
+      <p class="eyebrow reveal">About</p>
+      <h2 class="section-title reveal">Code that outlives the sprint it was written in</h2>
+      <p class="section-sub reveal">A quick snapshot of where I am now, and the way I think about the work.</p>
+
+      <div class="about-grid">
+        <div class="now-card reveal">
+          <div class="now-label"><span class="pulse-dot"></span>NOW</div>
+          <div class="now-role">IT Analyst (Senior Developer)</div>
+          <div class="now-company">Tata Consultancy Services</div>
+          <div class="now-meta">Jul 2022 — Present · Pune, India</div>
+          <div class="now-project">
+            <div class="now-project-label">current project</div>
+            <div class="now-project-name">Common Test Lab (CTL) ★</div>
+            <div class="now-tags">
+              <span class="tag">Vue.js</span>
+              <span class="tag">FastAPI</span>
+              <span class="tag">MySQL</span>
+              <span class="tag">Docker</span>
+              <span class="tag">Jenkins</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-copy reveal">
+          <p>I'm a full-stack engineer with <strong>8+ years</strong> shipping enterprise web applications, split fairly evenly between the Microsoft world and the Python/Vue world &mdash; which turns out to be a useful place to stand, since most of my best work has been at the seam between old systems and new ones.</p>
+          <p>Right now that means owning front-end delivery on TCS's Common Test Lab platform in <strong>Vue.js</strong>, and leading the effort to move its back end off a legacy <strong>PERL</strong> monolith and onto <strong>Python FastAPI</strong> &mdash; async endpoints, Swagger docs, and a real drop in response times, not just a rewrite for its own sake.</p>
+          <p>Before that, most of my time lived in <strong>ASP.NET Core, Azure Function Apps, Service Bus,</strong> and <strong>Active Directory</strong> &mdash; building event-driven, cloud-native systems for identity and access management. I care about clean, well-documented code and Agile discipline, and I use tools like <strong>GitHub Copilot</strong> deliberately, to cut boilerplate rather than judgment.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STACK -->
+  <section id="stack" class="section-pad" style="background: var(--bg-elevated); border-top:1px solid var(--border-soft); border-bottom:1px solid var(--border-soft);">
+    <div class="wrap">
+      <p class="eyebrow reveal">The Stack</p>
+      <h2 class="section-title reveal">Tools I reach for</h2>
+      <p class="section-sub reveal">Grouped the way a dependency tree would group them &mdash; by what they're for, not how impressive they sound.</p>
+
+      <div class="stack-grid">
+        <div class="stack-panel reveal">
+          <div class="cat">[ frontend ]</div>
+          <div class="chips">
+            <span class="tag">Vue.js</span><span class="tag">React.js</span><span class="tag">JavaScript (ES6+)</span>
+            <span class="tag">jQuery</span><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">D3.js</span>
+          </div>
+        </div>
+        <div class="stack-panel reveal">
+          <div class="cat">[ backend &amp; apis ]</div>
+          <div class="chips">
+            <span class="tag">Python (FastAPI)</span><span class="tag">C#</span><span class="tag">ASP.NET Core API</span>
+            <span class="tag">ASP.NET MVC</span><span class="tag">ADO.NET</span>
+          </div>
+        </div>
+        <div class="stack-panel reveal">
+          <div class="cat">[ cloud &amp; devops ]</div>
+          <div class="chips">
+            <span class="tag">Azure Functions</span><span class="tag">Service Bus</span><span class="tag">Key Vault</span>
+            <span class="tag">App Services</span><span class="tag">Active Directory</span><span class="tag">Azure DevOps</span><span class="tag">Git</span>
+          </div>
+        </div>
+        <div class="stack-panel reveal">
+          <div class="cat">[ data ]</div>
+          <div class="chips">
+            <span class="tag">MySQL</span><span class="tag">MS SQL Server</span>
+          </div>
+        </div>
+        <div class="stack-panel reveal">
+          <div class="cat">[ tools ]</div>
+          <div class="chips">
+            <span class="tag">Jira</span><span class="tag">Confluence</span><span class="tag">GitHub Copilot</span>
+            <span class="tag">Visual Studio</span><span class="tag">VS Code</span><span class="tag">PERL</span>
+          </div>
+        </div>
+        <div class="stack-panel reveal">
+          <div class="cat">[ practice ]</div>
+          <div class="chips">
+            <span class="tag">Agile / Scrum</span><span class="tag">REST API Design</span><span class="tag">Microservices</span>
+            <span class="tag">Code Review</span><span class="tag">TDD</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="cert-strip reveal">
+        <span class="cert-badge">Active</span>
+        <span><b>AZ-900</b> &mdash; Microsoft Azure Fundamentals</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience" class="section-pad">
+    <div class="wrap">
+      <p class="eyebrow reveal">Experience</p>
+      <h2 class="section-title reveal">The commit history</h2>
+      <p class="section-sub reveal">Every role, in order, the way I'd read my own log.</p>
+
+      <div class="graph-header reveal"><span class="prompt">$</span> git log --graph --oneline --stat</div>
+
+      <div class="timeline">
+        <div class="timeline-line" id="timelineLine"></div>
+
+        <!-- TCS -->
+        <div class="commit reveal">
+          <div class="commit-node"></div>
+          <div class="commit-head">
+            <span class="commit-tag">HEAD &rarr; current</span>
+          </div>
+          <div class="commit-title">IT Analyst (Senior Developer)</div>
+          <div class="commit-company">Tata Consultancy Services (TCS)</div>
+          <div class="commit-meta">Jul 2022 — Present &middot; 3+ yrs &middot; Pune, India</div>
+
+          <div class="project-block">
+            <div class="project-name"><span class="star">★</span> Common Test Lab (CTL) &middot; current &middot; 2 yrs</div>
+            <div class="project-tags">
+              <span class="tag">Vue.js</span><span class="tag">Python FastAPI</span><span class="tag">MySQL</span>
+              <span class="tag">Docker</span><span class="tag">Jenkins</span><span class="tag">GitHub Copilot</span>
+            </div>
+            <ul class="project-bullets">
+              <li>Owned end-to-end front-end development of the CTL reservation portal in Vue.js, letting lab engineers create reservations, bind clients to test-beds, attach lab pools, upload test plans, and manage schedules through one responsive UI.</li>
+              <li>Led the migration of a legacy PERL monolith to a Python FastAPI back end, adding Swagger documentation and async processing for long-running lab jobs.</li>
+              <li>Designed REST endpoints backed by MySQL with strict Pydantic validation, structured error responses, and consistent API versioning.</li>
+              <li>Picked up Linux server administration, Docker containerization, and Jenkins CI/CD to keep lab deployments smooth.</li>
+              <li>Used GitHub Copilot to accelerate component scaffolding and test authoring.</li>
+            </ul>
+            <div class="diff-line">+60% API response time <span class="muted">&middot;</span> -20% sprint boilerplate</div>
+          </div>
+
+          <div class="project-block">
+            <div class="project-name">NAG &amp; NEAT &middot; Identity &amp; Access platforms</div>
+            <div class="project-tags">
+              <span class="tag">jQuery</span><span class="tag">ASP.NET MVC</span><span class="tag">ASP.NET Core API</span>
+              <span class="tag">Azure Functions</span><span class="tag">Service Bus</span><span class="tag">Key Vault</span>
+              <span class="tag">Active Directory</span><span class="tag">Graph API</span>
+            </div>
+            <ul class="project-bullets">
+              <li>Built NAG, a self-service portal for admins to create, update, and govern public/private Azure AD groups, and NEAT, an entitlement workflow engine for grantors to review, revoke access, and trigger automated email actions via Microsoft Graph.</li>
+              <li>Developed ASP.NET Core APIs for group management, entitlement workflows, and Active Directory interactions.</li>
+              <li>Designed event-driven pipelines with Azure Function Apps and Service Bus, secured secrets in Key Vault, and enforced least-privilege RBAC across App Services.</li>
+              <li>Partnered with US-based client architects in Agile/Scrum, led code reviews, and mentored two junior developers.</li>
+            </ul>
+            <div class="diff-line">provisioning: 3 days &rarr; &lt;30 min</div>
+          </div>
+        </div>
+
+        <!-- Acidaes -->
+        <div class="commit reveal">
+          <div class="commit-node"></div>
+          <div class="commit-head"><span class="commit-tag">merged</span></div>
+          <div class="commit-title">Software Engineer</div>
+          <div class="commit-company">Acidaes Solutions Private Limited</div>
+          <div class="commit-meta">2020 — Jul 2022 &middot; ~2 yrs &middot; Noida, India</div>
+
+          <div class="project-block">
+            <div class="project-name">CRMNext &middot; Banking CRM Platform</div>
+            <div class="project-tags">
+              <span class="tag">ASP.NET Core MVC</span><span class="tag">React.js</span><span class="tag">MS SQL Server</span>
+              <span class="tag">XSLT</span><span class="tag">D3.js</span>
+            </div>
+            <ul class="project-bullets">
+              <li>Built modular React.js components for sales automation, lead management, and customer-engagement dashboards for top-tier banking clients.</li>
+              <li>Tuned complex T-SQL queries and stored procedures, and built XSLT stylesheets and D3.js visualizations for dynamic reporting.</li>
+            </ul>
+            <div class="diff-line">-35% page-load time</div>
+          </div>
+        </div>
+
+        <!-- Chetu -->
+        <div class="commit reveal">
+          <div class="commit-node"></div>
+          <div class="commit-head"><span class="commit-tag">merged</span></div>
+          <div class="commit-title">Software Engineer</div>
+          <div class="commit-company">Chetu Inc.</div>
+          <div class="commit-meta">2018 — 2020 &middot; ~2 yrs &middot; Noida, India</div>
+
+          <div class="project-block">
+            <div class="project-name">Employment &amp; Wages Verification System</div>
+            <div class="project-tags">
+              <span class="tag">ASP.NET MVC</span><span class="tag">MS SQL Server</span><span class="tag">jQuery</span>
+            </div>
+            <ul class="project-bullets">
+              <li>Developed a secure, automated income and employment verification platform integrating REST APIs with third-party lenders and payroll systems.</li>
+              <li>Designed database schemas and implemented role-based access controls for data-privacy compliance.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Sphinx -->
+        <div class="commit reveal">
+          <div class="commit-node"></div>
+          <div class="commit-head"><span class="commit-tag">merged</span></div>
+          <div class="commit-title">Software Engineer</div>
+          <div class="commit-company">Sphinx Worldbiz Ltd.</div>
+          <div class="commit-meta">2017 — 2018 &middot; ~1 yr &middot; Noida, India</div>
+
+          <div class="project-block">
+            <div class="project-name">SCRMpro &middot; Customer Relationship Management</div>
+            <div class="project-tags">
+              <span class="tag">ASP.NET MVC</span><span class="tag">API</span><span class="tag">MS SQL Server</span><span class="tag">jQuery</span>
+            </div>
+            <ul class="project-bullets">
+              <li>Contributed to the SCRMpro CRM platform covering customer acquisition, retention tracking, and loyalty management; optimized SQL queries and delivered dashboard reports.</li>
+              <li>Built and consumed ASP.NET MVC APIs for core CRM operations, including customer data management, activity logging, and report generation.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Root -->
+        <div class="commit is-root reveal">
+          <div class="commit-node"></div>
+          <div class="commit-head"><span class="commit-tag" style="color: var(--text-muted); background: transparent; border-color: var(--border);">root commit</span></div>
+          <div class="commit-title" style="font-size:17px;">Master of Computer Applications (MCA)</div>
+          <div class="commit-company">AKTU, Lucknow (U.P.)</div>
+          <div class="commit-meta">2017</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- IMPACT -->
+  <section id="impact" class="section-pad" style="background: var(--bg-elevated); border-top:1px solid var(--border-soft); border-bottom:1px solid var(--border-soft);">
+    <div class="wrap">
+      <p class="eyebrow reveal">Impact</p>
+      <h2 class="section-title reveal">git diff --stat, eight years in</h2>
+      <p class="section-sub reveal">The measurable side of the work above.</p>
+
+      <div class="diffstat-box reveal">
+        <div class="diffstat-header"><span class="prompt">$</span> git diff --stat career.log</div>
+
+        <div class="diffstat-row">
+          <div class="diffstat-file">provisioning-pipeline.azure</div>
+          <div class="diffstat-bar-track"><div class="diffstat-bar" data-width="96"></div></div>
+          <div class="diffstat-val">3 days → &lt;30 min</div>
+        </div>
+        <div class="diffstat-row">
+          <div class="diffstat-file">api-response-time.py</div>
+          <div class="diffstat-bar-track"><div class="diffstat-bar" data-width="60"></div></div>
+          <div class="diffstat-val">+60% faster</div>
+        </div>
+        <div class="diffstat-row">
+          <div class="diffstat-file">sql-query-plan.sql</div>
+          <div class="diffstat-bar-track"><div class="diffstat-bar" data-width="35"></div></div>
+          <div class="diffstat-val">-35% load time</div>
+        </div>
+        <div class="diffstat-row">
+          <div class="diffstat-file">sprint-boilerplate.js</div>
+          <div class="diffstat-bar-track"><div class="diffstat-bar" data-width="20"></div></div>
+          <div class="diffstat-val">-20% time / sprint</div>
+        </div>
+        <div class="diffstat-row">
+          <div class="diffstat-file">team-mentorship.log</div>
+          <div class="diffstat-bar-track"><div class="diffstat-bar" data-width="75"></div></div>
+          <div class="diffstat-val">3 engineers onboarded</div>
+        </div>
+        <div class="diffstat-row">
+          <div class="diffstat-file">production-incidents.log</div>
+          <div class="diffstat-bar-track"><div class="diffstat-bar" data-width="100"></div></div>
+          <div class="diffstat-val">0 critical / 12 mo</div>
+        </div>
+
+        <div class="diffstat-footer"><span class="plus">6 files changed</span>, 0 regressions</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education" class="section-pad">
+    <div class="wrap">
+      <p class="eyebrow reveal">Education &amp; Certifications</p>
+      <h2 class="section-title reveal">Where the foundation comes from</h2>
+      <p class="section-sub reveal">&nbsp;</p>
+
+      <div class="edu-grid">
+        <div class="edu-card reveal">
+          <div class="cat">[ degree ]</div>
+          <h3>Master of Computer Applications (MCA)</h3>
+          <p>AKTU, Lucknow (U.P.) &middot; 2017</p>
+        </div>
+        <div class="edu-card reveal">
+          <div class="cat">[ certifications ]</div>
+          <h3>AZ-900</h3>
+          <p>Microsoft Azure Fundamentals &middot; Active</p>
+          <ul>
+            <li>TCS internal training: Agile Methodology, Cloud Architecture, Secure Coding Practices</li>
+            <li>GitHub Copilot early adopter &mdash; AI-assisted development to speed up delivery</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact-section wrap">
+    <p class="eyebrow reveal" style="justify-content:center;">Contact</p>
+    <h2 class="section-title reveal">Let's build something</h2>
+    <p class="section-sub reveal">Reach out directly, or grab the résumé for the full record.</p>
+
+    <div class="contact-grid reveal">
+      <a class="contact-chip" href="mailto:piyushkumar1015@gmail.com"><span class="ico">✉</span> piyushkumar1015@gmail.com</a>
+      <a class="contact-chip" href="tel:+918506972707"><span class="ico">☎</span> +91 85069 72707</a>
+      <span class="contact-chip"><span class="ico">📍</span> Pune, India</span>
+      <a class="contact-chip" href="https://linkedin.com/in/piyushkumar1015" target="_blank" rel="noopener"><span class="ico">in</span> LinkedIn</a>
+      <a class="contact-chip" href="https://github.com/piyushkumar1015" target="_blank" rel="noopener"><span class="ico">&lt;/&gt;</span> GitHub</a>
+    </div>
+
+    <a href="assets/Piyush_Kumar_Resume.pdf" class="btn btn-primary reveal" target="_blank" rel="noopener">Download résumé (PDF) ↓</a>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Built with HTML, CSS, and a bit of Copilot habit. &copy; 2026 Piyush Kumar.</div>
+</footer>
+
+<script>
+  // Mobile nav toggle
+  const menuToggle = document.getElementById('menuToggle');
+  const navLinks = document.getElementById('navLinks');
+  menuToggle.addEventListener('click', () => {
+    const isOpen = navLinks.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', isOpen);
+  });
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    menuToggle.setAttribute('aria-expanded', 'false');
+  }));
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting){
+        entry.target.classList.add('is-visible');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => io.observe(el));
+
+  // Timeline line draw
+  const timelineLine = document.getElementById('timelineLine');
+  if (timelineLine){
+    const lineIo = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting){
+          timelineLine.classList.add('is-visible');
+          lineIo.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.05 });
+    lineIo.observe(timelineLine);
+  }
+
+  // Diff-stat bar fill
+  const bars = document.querySelectorAll('.diffstat-bar');
+  const barIo = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting){
+        const bar = entry.target;
+        bar.style.width = bar.dataset.width + '%';
+        barIo.unobserve(bar);
+      }
+    });
+  }, { threshold: 0.3 });
+  bars.forEach(b => barIo.observe(b));
+</script>
+
+</body>
+</html>
